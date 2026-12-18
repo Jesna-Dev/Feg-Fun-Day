@@ -5,9 +5,16 @@ import "./globals.css";
 const josefin = Josefin_Sans({ variable: "--font-josefin", subsets: ["latin"] });
 const vibes = Great_Vibes({ variable: "--font-vibes", subsets: ["latin"], weight: "400" });
 
+// Title/description shown in the browser tab and in link previews when the link is shared
 export const metadata: Metadata = {
-  title: "Christmas Shop",
-  description: "Christmas gifts, trees and decorations",
+  title: "FEGNO CHRISTMAS",
+  description: "Let's enjoy every moment!",
+  openGraph: {
+    title: "FEGNO CHRISTMAS",
+    description: "Let's enjoy every moment!",
+    siteName: "FEGNO CHRISTMAS",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
