@@ -4,16 +4,15 @@ import { useLocalStorage } from "./useLocalStorage";
 import { allMembers, teamOf, teams } from "../data/teams";
 
 const SAMPLE_WISHES: Wish[] = [
-  { id: "s1", name: "Jolly Elf", text: "A cozy, snowy Christmas with everyone I love!", createdAt: 0 },
-  { id: "s2", name: "Rudolph", text: "Lots of carrots, bright lights and no traffic on the sleigh route.", createdAt: 0 },
-  { id: "s3", name: "Frosty", text: "May the new year be as bright as a snowman's smile.", createdAt: 0 },
-  { id: "s4", name: "Mrs. Claus", text: "Warm cookies, warm hugs and a whole lot of laughter.", createdAt: 0 },
-  { id: "s5", name: "Holly", text: "Peace, health and happiness for every team member.", createdAt: 0 },
-  { id: "s6", name: "Jingle", text: "A Christmas full of music, carols and silly games!", createdAt: 0 },
-  { id: "s7", name: "Buddy", text: "I just like smiling. Smiling's my favourite!", createdAt: 0 },
-  { id: "s8", name: "Santa's Helper", text: "May every Secret Santa gift put a big smile on someone's face.", createdAt: 0 },
+  { id: "s1", name: "Jesna", text: "A cozy, snowy Christmas with everyone I love!", createdAt: 0 },
+  { id: "s2", name: "Akshy", text: "Lots of laughter, good food and no traffic on the way to the party.", createdAt: 0 },
+  { id: "s3", name: "Rahul", text: "May the new year be as bright as the Christmas lights.", createdAt: 0 },
+  { id: "s4", name: "Athul", text: "Warm cookies, warm hugs and a whole lot of laughter.", createdAt: 0 },
+  { id: "s5", name: "Sreekumar", text: "Peace, health and happiness for every team member.", createdAt: 0 },
+  { id: "s6", name: "Adheena", text: "A Christmas full of music, carols and games!", createdAt: 0 },
+  { id: "s7", name: "Ari Kumar", text: "May every Secret Santa gift put a big smile on someone's face.", createdAt: 0 },
 ];
-const MIN_ITEMS = 8; // samples fill the strip until there are this many real wishes
+const MIN_ITEMS = 7; // samples fill the strip until there are this many real wishes
 
 type Wish = { id: string; name: string; text: string; createdAt: number };
 
@@ -104,17 +103,12 @@ export default function Wishes() {
         {wishes !== null && real.length === 0 && filter !== "All" && (
           <p className="text-center text-base text-gray-500">No wishes from {filter} yet.</p>
         )}
-        {wishes !== null && real.length === 0 && filter === "All" && (
-          <p className="text-center text-sm text-gray-500 mb-4">These are sample wishes. Add yours below and it will appear here!</p>
-        )}
-
         {items.length > 0 && (
           <div className="marquee -mx-5 sm:-mx-14 lg:-mx-24">
             <div className="marquee-track flex gap-5 w-max py-4" style={{ animationDuration: `${Math.max(30, items.length * 7)}s` }}>
               {[0, 1].map((copy) =>
                 items.map((w) => {
                   const team = teamOf(w.name);
-                  const sample = w.id.startsWith("s");
                   return (
                     <div key={`${copy}-${w.id}`} aria-hidden={copy === 1} className="w-80 shrink-0 bg-mist rounded-3xl p-5 relative">
                       {tokens[w.id] && copy === 0 && (
@@ -125,7 +119,6 @@ export default function Wishes() {
                       <div className="flex items-center justify-between gap-2 mt-3">
                         <p className="font-script text-3xl text-maroon">— {w.name}</p>
                         {team && <span className="text-xs rounded-full bg-white px-3 py-0.5 shrink-0">{team}</span>}
-                        {sample && <span className="text-xs rounded-full bg-white/70 px-3 py-0.5 shrink-0 text-black/60">Sample</span>}
                       </div>
                     </div>
                   );

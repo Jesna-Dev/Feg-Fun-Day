@@ -35,17 +35,6 @@ const judging = [
   "Overall Performance",
 ];
 
-const games = [
-  ["🎁", "Pass the Parcel", "Music plays, the parcel moves. When it stops, unwrap a layer.", "All ages · 10 min"],
-  ["🎅", "Guess Who's Santa", "Ask yes/no questions to work out who has your name.", "Teens & adults · 15 min"],
-  ["🎶", "Christmas Song Charades", "Act out a carol title without speaking.", "All ages · 20 min"],
-  ["🧦", "Wrap the Present Relay", "Teams race to wrap a gift with one hand.", "All ages · 10 min"],
-  ["🦌", "Reindeer Antlers Ring Toss", "Toss rings onto a teammate wearing antlers.", "Kids · 10 min"],
-  ["🧠", "Christmas Trivia", "Teams answer festive questions for points.", "All ages · 15 min"],
-  ["🎄", "Decorate the Tree Race", "Dress a mini tree in 2 minutes, judged by everyone.", "Teams · 10 min"],
-  ["⛄", "Snowman Drawing Blind", "Draw a snowman blindfolded. Best one wins.", "All ages · 10 min"],
-];
-
 const IMG = {
   santa: "/premium-quality-images-marry-christmas-2025.jpg",
   garland: "/festive-christmas-decor-vibrant-red-background.jpg",
@@ -89,15 +78,15 @@ export default function Home() {
           </svg>
 
           <header className="hero-header relative z-20 flex items-center justify-between px-5 sm:px-14 lg:px-24 pt-8 text-sm">
-            <a href="#" className="text-3xl font-script leading-none">My Santa</a>
+            <a href="#" className="text-3xl font-script leading-none">FegNova</a>
             <nav className="hidden lg:flex gap-8 text-lg">
               {nav.map(([n, h]) => <a key={h} href={h} className="hover:underline">{n}</a>)}
             </nav>
           </header>
 
           {/* title sits behind Santa */}
-          <h1 className="hero-title absolute inset-x-0 top-[13vh] z-0 font-script text-center leading-[0.9] text-[22vw] sm:text-[17vw] lg:text-[min(14rem,22vh*1.6)] [-webkit-text-stroke:2px_white] pointer-events-none">
-            Secret Santa
+          <h1 className="hero-title absolute inset-x-0 top-[13vh] z-0 font-script text-center leading-[0.9] text-[14vw] sm:text-[13vw] lg:text-[min(11rem,19vh*1.6)] [-webkit-text-stroke:2px_white] pointer-events-none">
+            Happy Christmas
           </h1>
 
           {/* Santa is anchored to the bottom of the viewport and clipped by the hero's edge */}
@@ -149,21 +138,24 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* Games */}
+        {/* Games (kept as a surprise) */}
         <section id="games" className="relative mt-10 scroll-mt-10">
           <Reveal>
-          <Heading>Games Lineup</Heading>
-          <div className="mt-5 grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {games.map(([i, t, d, m], n) => (
-              <div key={t} className="rounded-3xl bg-mist p-5 flex gap-4 items-start">
-                <div className="w-14 h-14 shrink-0 rounded-2xl bg-white flex items-center justify-center text-3xl">{i}</div>
-                <div>
-                  <h3 className="font-script text-3xl">{n + 1}. {t}</h3>
-                  <p className="text-base text-black leading-snug">{d}</p>
-                  <p className="text-sm mt-1">{m}</p>
+          <Heading>Games</Heading>
+          <div className="mt-5 rounded-3xl bg-mist text-center px-6 py-10 sm:py-12">
+            <div className="relative mx-auto w-32 h-32 sm:w-40 sm:h-40 surprise-wobble">
+              <Image src="/3d-cartoon-yellow-green-gift-box-with-red-ribbon-isolated.png" alt="A wrapped surprise gift" fill sizes="160px" className="object-contain drop-shadow-xl" />
+            </div>
+            <p className="font-script text-5xl sm:text-6xl mt-4">It&apos;s a surprise!</p>
+            <p className="text-xl mt-2 max-w-xl mx-auto text-black">Our games are a secret until the big day. Get ready for laughs, teamwork and prizes. No peeking!</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3" aria-label="Eight mystery games">
+              {Array.from({ length: 8 }, (_, i) => (
+                <div key={i} className="surprise-card w-20 sm:w-24 aspect-[3/4] rounded-2xl bg-maroon text-white flex flex-col items-center justify-center shadow-md" style={{ animationDelay: `${i * 0.25}s` }}>
+                  <span className="font-script text-5xl leading-none">?</span>
+                  <span className="text-xs mt-2 opacity-90">Game {i + 1}</span>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </Reveal>
         </section>
