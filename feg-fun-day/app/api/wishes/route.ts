@@ -1,8 +1,12 @@
 import { addWish, listWishes, publicWish, removeWish } from "../../lib-wishes";
 
 export async function GET() {
-  const list = await listWishes();
-  return Response.json(list.map(publicWish), { headers: { "Cache-Control": "no-store" } });
+  try {
+    const list = await listWishes();
+    return Response.json(list.map(publicWish), { headers: { "Cache-Control": "no-store" } });
+  } catch {
+    return Response.json([], { headers: { "Cache-Control": "no-store" } });
+  }
 }
 
 export async function POST(request: Request) {
@@ -18,8 +22,12 @@ export async function POST(request: Request) {
   if (name.length > 40 || text.length > 200)
     return Response.json({ error: "Name max 40 chars, wish max 200 chars" }, { status: 400 });
 
-  const wish = await addWish(name, text);
-  return Response.json({ wish: publicWish(wish), token: wish.token }, { status: 201 });
+  try {
+    const wish = await addWish(name, text);
+    return Response.json({ wish: publicWish(wish), token: wish.token }, { status: 201 });
+  } catch {
+    return Response.json({ error: "Wishes can't be saved right now. Please try again later." }, { status: 503 });
+  }
 }
 
 export async function DELETE(request: Request) {

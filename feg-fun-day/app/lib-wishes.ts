@@ -15,7 +15,28 @@ function locked<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
+// Hosted Redis (Upstash, via Vercel Marketplace) when configured; local JSON file otherwise.
+// Vercel has a read-only filesystem, so the file store only works in local development.
+const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+const KEY = "fegno:wishes";
+
+async function redis(cmd: unknown[]) {
+  const res = await fetch(REDIS_URL!, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${REDIS_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify(cmd),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Redis ${res.status}`);
+  return (await res.json()).result;
+}
+
 async function read(): Promise<StoredWish[]> {
+  if (REDIS_URL && REDIS_TOKEN) {
+    const raw = await redis(["GET", KEY]);
+    return raw ? JSON.parse(raw) : [];
+  }
   try {
     return JSON.parse(await fs.readFile(FILE, "utf8"));
   } catch {
@@ -24,6 +45,10 @@ async function read(): Promise<StoredWish[]> {
 }
 
 async function write(list: StoredWish[]) {
+  if (REDIS_URL && REDIS_TOKEN) {
+    await redis(["SET", KEY, JSON.stringify(list)]);
+    return;
+  }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   await fs.writeFile(FILE, JSON.stringify(list, null, 2));
 }

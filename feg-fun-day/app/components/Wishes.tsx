@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useLocalStorage } from "./useLocalStorage";
-import { allMembers, teamOf, teams } from "../data/teams";
+import { allMembers, teamOf } from "../data/teams";
 
 const SAMPLE_WISHES: Wish[] = [
   { id: "s1", name: "Jesna", text: "A cozy, snowy Christmas with everyone I love!", createdAt: 0 },
@@ -23,7 +23,6 @@ export default function Wishes() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [filter, setFilter] = useState("All");
 
   const load = useCallback(async () => {
     try {
@@ -53,8 +52,8 @@ export default function Wishes() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, text }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Wishes can't be saved right now. Please try again later.");
       setTokens((t) => ({ ...t, [data.wish.id]: data.token }));
       setWishes((w) => [data.wish, ...(w ?? [])]);
       setText("");
@@ -80,29 +79,18 @@ export default function Wishes() {
     }
   };
 
-  const real = (wishes ?? []).filter((w) => filter === "All" || teamOf(w.name) === filter);
-  // real wishes first; samples only top the strip up (and only on the "All" tab)
-  const items = filter === "All" ? [...real, ...SAMPLE_WISHES.slice(0, Math.max(0, MIN_ITEMS - real.length))] : real;
-  const chips = ["All", ...teams.map((t) => t.name)];
+  const real = wishes ?? [];
+  // real wishes first; samples only top the strip up 
+  const items = [...real, ...SAMPLE_WISHES.slice(0, Math.max(0, MIN_ITEMS - real.length))];
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
       {/* 1. Display: the team's wishes */}
       <div>
         <h3 className="font-script text-4xl text-center">Wishes from our teams</h3>
-        <div className="flex flex-wrap justify-center gap-2 mt-4 mb-6">
-          {chips.map((c) => (
-            <button key={c} onClick={() => setFilter(c)}
-              className={`rounded-full px-4 py-1 text-base cursor-pointer transition-colors ${filter === c ? "bg-maroon text-white" : "bg-mist hover:bg-[#d8d8d8]"}`}>
-              {c}
-            </button>
-          ))}
-        </div>
+        <div className="mb-6" />
         {error && <p className="text-center text-base text-maroon mb-4" role="alert">{error}</p>}
         {wishes === null && !error && <p className="text-center text-base text-gray-500">Loading wishes…</p>}
-        {wishes !== null && real.length === 0 && filter !== "All" && (
-          <p className="text-center text-base text-gray-500">No wishes from {filter} yet.</p>
-        )}
         {items.length > 0 && (
           <div className="marquee -mx-5 sm:-mx-14 lg:-mx-24">
             <div className="marquee-track flex gap-5 w-max py-4" style={{ animationDuration: `${Math.max(30, items.length * 7)}s` }}>
