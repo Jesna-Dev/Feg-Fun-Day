@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
 import Countdown from "./components/Countdown";
 import Reveal from "./components/Reveal";
@@ -215,7 +214,8 @@ export default function Home() {
           <span className="w-3.5 h-3.5 rounded-full bg-maroon" />
           <span className="w-3.5 h-3.5 rounded-full bg-black" />
         </div>
-        <p className="text-center text-sm mt-4">Merry Christmas to all. · <Link href="/shop" className="underline">Visit the shop</Link></p>
+        <p className="text-center text-sm mt-4">Merry Christmas to all.</p>
+        <p className="text-center text-sm mt-2 opacity-80">Program conducted by the team: Jesna Elizabeth, Akshay, Arjun, Ankith</p>
       </div>
     </div>
   );

@@ -56,7 +56,8 @@ body {
 }
 
 /* ---------- Smooth motion ---------- */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-y: none; }
+.snow-layer, .snow-fall { will-change: transform; }
 
 .reveal {
   opacity: 0;

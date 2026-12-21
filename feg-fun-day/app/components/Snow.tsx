@@ -8,10 +8,11 @@ export default function Snow({ count = 60 }: { count?: number }) {
 
   useEffect(() => {
     // Random values are generated after mount to avoid server/client hydration mismatch.
+    const n = window.matchMedia("(max-width: 639px)").matches ? Math.min(count, 18) : count; // lighter snow on phones
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFlakes(
-      Array.from({ length: count }, () => {
+      Array.from({ length: n }, () => {
         const size = rnd(13, 26); // large enough to read as a snowflake, not a blob
         return {
           left: rnd(0, 100),
